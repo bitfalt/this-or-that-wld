@@ -1,0 +1,31 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "provider": {
+      "zai": {
+        "options": {
+          "baseURL": "https://api.z.ai/api/coding/paas/v4"
+        }
+      }
+    },
+    "mcp": {
+      "convex": {
+        "type": "local",
+        "command": ["convex", "mcp", "start"]
+      },
+      "vision-zai": {
+        "type": "local",
+        "command": ["npx", "-y", "@z_ai/mcp-server"],
+        "environment": {
+          "Z_AI_API_KEY": "c38f782d92bd4ee8aa89ca8ba89353da.sBpATEiTbkSCZQoY",
+          "Z_AI_MODE": "ZAI"
+        }
+      },
+      "web-zai": {
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+        "headers": {
+          "Authorization": "Bearer c38f782d92bd4ee8aa89ca8ba89353da.sBpATEiTbkSCZQoY"
+        }
+      }
+    } 
+  }
